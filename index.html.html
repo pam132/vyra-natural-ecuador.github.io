@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRA | Siente lo Natural</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e79d5d; 
+            --secondary: #fdf0d5;
+            --bg: #fffdf9;
+            --white: #ffffff;
+            --dark: #4a4a4a;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); margin: 0; color: var(--dark); overflow-x: hidden; }
+
+        /* NAVEGACIÓN */
+        header {
+            background-color: var(--white);
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); letter-spacing: 2px; cursor: pointer; }
+        nav a { text-decoration: none; color: var(--dark); margin-left: 20px; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* HERO */
+        .hero {
+            width: 100%; height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('portada_vyra.png');
+            background-size: cover; background-position: center; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero-text h1 { font-size: 3.8rem; margin: 0; text-shadow: 2px 2px 15px rgba(0,0,0,0.5); letter-spacing: 4px; }
+        .hero-btn { margin-top: 30px; background: var(--primary); color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; border: 2px solid transparent; cursor: pointer; }
+        .hero-btn:hover { background: transparent; border-color: white; transform: scale(1.05); }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-content { max-width: 1200px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: 3fr 1fr; gap: 30px; }
+
+        /* GRID DE PRODUCTOS */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .card {
+            background: var(--white); border-radius: 25px; padding: 20px; text-align: center; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03); transition: 0.3s; cursor: pointer; border: 1px solid #eee;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .card img { width: 100%; height: 250px; object-fit: cover; border-radius: 20px; }
+
+        /* SECCIÓN NOSOTROS */
+        .about-section { background-color: var(--secondary); padding: 80px 20px; text-align: center; }
+        .about-container { max-width: 1000px; margin: auto; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .about-card { background: var(--white); padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .about-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+
+        /* FOOTER / CONTACTO */
+        footer { background: #333; color: white; padding: 60px 20px 20px; }
+        .footer-content { max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-section h3 { color: var(--primary); margin-bottom: 20px; }
+        .footer-section p, .footer-section a { color: #ccc; text-decoration: none; font-size: 0.9rem; line-height: 1.8; }
+        .social-icons a { font-size: 1.5rem; margin-right: 15px; color: var(--primary); }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #444; font-size: 0.8rem; }
+
+        /* CHATBOT */
+        .chat-container {
+            background: var(--white); border-radius: 25px; display: flex; flex-direction: column;
+            height: 650px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); position: sticky; top: 80px;
+        }
+        .chat-header { background: var(--primary); color: white; padding: 18px; border-radius: 25px 25px 0 0; text-align: center; font-weight: bold; }
+        #chat-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; }
+        .msg { padding: 12px; border-radius: 15px; max-width: 85%; line-height: 1.4; animation: fadeIn 0.3s; }
+        .bot { background: #f0f0f0; align-self: flex-start; }
+        .user { background: var(--primary); color: white; align-self: flex-end; }
+        .chat-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .opt-btn { background: white; border: 1px solid var(--primary); color: var(--primary); padding: 5px 10px; border-radius: 20px; font-size: 0.7rem; cursor: pointer; transition: 0.2s; }
+        .opt-btn:hover { background: var(--primary); color: white; }
+        .chat-input { display: flex; padding: 15px; border-top: 1px solid #eee; gap: 5px; }
+        .chat-input input { flex: 1; border: 1px solid #ddd; padding: 10px; border-radius: 20px; outline: none; }
+
+        /* PRODUCT DETAIL */
+        #product-detail { display: none; padding: 50px 20px; max-width: 1000px; margin: auto; animation: fadeIn 0.5s; }
+        .detail-container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .detail-img img { width: 100%; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .btn-back { background: none; border: 1px solid var(--primary); color: var(--primary); padding: 10px 20px; border-radius: 50px; cursor: pointer; margin-bottom: 20px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="showHome()">VYRA</div>
+    <nav>
+        <a href="#" onclick="showHome()">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<div id="home-page">
+    <section class="hero">
+        <div class="hero-text">
+            <h1>LA PUREZA EN CADA SORBO</h1>
+            <p style="font-size: 1.2rem;">Siente lo natural, vive lo artesanal.</p>
+        </div>
+        <a href="#catalogo" class="hero-btn">Explorar Catálogo <i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <div class="main-content" id="catalogo">
+        <div class="products-grid">
+            <div class="card" onclick="showDetail('cerveza_al')">
+                <img src="vyra_al.jpg" alt="Cerveza Vyra">
+                <h3>Cerveza Vyra (Con Alcohol)</h3>
+                <small>Ver detalles →</small>
+            </div>
+            <div class="card" onclick="showDetail('cerveza_no')">
+                <img src="vyra_no_al.jpg" alt="Cerveza Sin Alcohol">
+                <h3>Cerveza Vyra 0.0%</h3>
+                <small>Ver detalles →</small>
+            </div>
+            <div class="card" onclick="showDetail('arandano')">
+                <img src="arandano.jpg" alt="Arándano Fresh">
+                <h3>Arándano Fresh</h3>
+                <small>Ver detalles →</small>
+            </div>
+            <div class="card" onclick="showDetail('babaco')">
+                <img src="babaco.jpg" alt="Babaco Supreme">
+                <h3>Babaco Supreme</h3>
+                <small>Ver detalles →</small>
+            </div>
+            <div class="card" onclick="showDetail('horchata')">
+                <img src="horchata.jpg" alt="Horchata Vyra">
+                <h3>Horchata Vyra</h3>
+                <small>Ver detalles →</small>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">✨ Vyra Bot</div>
+            <div id="chat-box">
+                <div class="msg bot">
+                    ¡Hola! Soy tu asistente. ¿Qué te gustaría descubrir hoy?
+                    <div class="chat-options">
+                        <button class="opt-btn" onclick="handleChat('salud')">🍎 Salud</button>
+                        <button class="opt-btn" onclick="handleChat('clima')">⛅ Clima</button>
+                        <button class="opt-btn" onclick="handleChat('maridaje')">🍕 Maridaje</button>
+                        <button class="opt-btn" onclick="handleChat('test')">🧠 Test: ¿Qué beber?</button>
+                        <button class="opt-btn" onclick="handleChat('curiosidades')">💡 Curiosidades</button>
+                        <button class="opt-btn" onclick="handleChat('planeta')">🌍 Eco-Vyra</button>
+                        <button class="opt-btn" onclick="handleChat('envios')">🚚 Envíos</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Escribe aquí...">
+                <button onclick="sendMessage()" style="border:none; background:none; cursor:pointer;">🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="about-section" id="nosotros">
+        <div class="about-container">
+            <h2 style="font-size: 2.5rem; color: var(--primary);">¿Quiénes Somos?</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+                En <strong>VYRA</strong>, creemos que la naturaleza tiene el poder de sanar y refrescar. Nacimos como un proyecto familiar dedicado a rescatar los sabores auténticos y los procesos artesanales que se han perdido en la industria masiva. Cada botella es el resultado de una cuidadosa selección de frutas y hierbas, tratadas con respeto y amor.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Misión</h3>
+                    <p>Brindar bienestar a través de bebidas 100% naturales que conecten a las personas con la pureza de la tierra.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visión</h3>
+                    <p>Ser la marca referente de bebidas artesanales en el país, reconocida por nuestra calidad y compromiso ambiental.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Valores</h3>
+                    <p>Transparencia, sostenibilidad, respeto por la tradición y pasión por lo natural.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>VYRA</h3>
+                <p>Bebidas artesanales creadas para alimentar el alma y refrescar el cuerpo.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-phone"></i> +593 98 765 4321</p>
+                <p><i class="fas fa-envelope"></i> info@vyra-natural.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Valle de los Chillos, Ecuador</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes - Viernes: 08:00 - 18:00</p>
+                <p>Sábado: 09:00 - 14:00</p>
+                <p>Envíos: 24/7 a través de la web.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 VYRA - Siente lo Natural. Todos los derechos reservados.
+        </div>
+    </footer>
+</div>
+
+<div id="product-detail">
+    <button class="btn-back" onclick="showHome()">← Volver al catálogo</button>
+    <div class="detail-container" id="detail-content"></div>
+</div>
+
+<script>
+    const products = {
+        cerveza_al: { name: "Cerveza Vyra (Alc)", img: "vyra_al.jpg", desc: "Artesanal pura con lúpulos premium.", specs: ["6% Alcohol", "Sin conservantes"], price: "$3.50" },
+        cerveza_no: { name: "Cerveza Vyra 0.0%", img: "vyra_no_al.jpg", desc: "Todo el sabor, nada de alcohol.", specs: ["0.0% Alcohol", "Natural"], price: "$2.00" },
+        arandano: { name: "Arándano Fresh", img: "arandano.jpg", desc: "Antioxidante natural.", specs: ["Fruta real", "Vitamina C"], price: "$0.80" },
+        babaco: { name: "Babaco Supreme", img: "babaco.jpg", desc: "Refrescante y digestivo.", specs: ["Papaína natural", "Sedoso"], price: "$0.65" },
+        horchata: { name: "Horchata Vyra", img: "horchata.jpg", desc: "21 hierbas medicinales.", specs: ["Relajante", "Orgánico"], price: "$0.65" }
+    };
+
+    function showDetail(id) {
+        const p = products[id];
+        document.getElementById('detail-content').innerHTML = `
+            <div class="detail-img"><img src="${p.img}"></div>
+            <div class="detail-info">
+                <h1>${p.name}</h1>
+                <p>${p.desc}</p>
+                <ul>${p.specs.map(s => `<li><i class="fas fa-leaf"></i> ${s}</li>`).join('')}</ul>
+                <h2 style="color:var(--primary)">${p.price}</h2>
+                <button class="hero-btn" style="width:100%">AGREGAR AL CARRITO</button>
+            </div>
+        `;
+        document.getElementById('home-page').style.display = 'none';
+        document.getElementById('product-detail').style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    function showHome() {
+        document.getElementById('home-page').style.display = 'block';
+        document.getElementById('product-detail').style.display = 'none';
+    }
+
+    // LÓGICA DE CHATBOT AMPLIADA
+    function handleChat(action) {
+        if(action === 'salud') {
+            addMsg("Salud", 'user');
+            addMsg("Nuestras bebidas no tienen químicos. ¿Qué buscas mejorar hoy?", 'bot', 
+                `<button class="opt-btn" onclick="handleChat('digestion')">🦴 Digestión</button>
+                 <button class="opt-btn" onclick="handleChat('relax')">🧘 Relax</button>
+                 <button class="opt-btn" onclick="handleChat('energia')">⚡ Energía</button>`);
+        } else if(action === 'digestion') {
+            addMsg("Digestión", 'user'); 
+            addMsg("El **Babaco Supreme** es tu mejor aliado. Contiene papaína natural que ayuda a procesar mejor las comidas pesadas.", 'bot');
+        } else if(action === 'relax') {
+            addMsg("Relax", 'user'); 
+            addMsg("Sin duda, la **Horchata Vyra**. Sus 21 hierbas tienen propiedades calmantes naturales para después de un largo día.", 'bot');
+        } else if(action === 'energia') {
+            addMsg("Energía", 'user');
+            addMsg("Prueba el **Arándano Fresh**. Los antioxidantes y la fructosa natural de la fruta te darán ese empujón sin bajones de azúcar.", 'bot');
+        } else if(action === 'clima') {
+            addMsg("Clima", 'user'); 
+            addMsg("¿Cómo está el cielo por allá?", 'bot', 
+                `<button class="opt-btn" onclick="botResponse('sol')">☀️ Hace Sol</button>
+                 <button class="opt-btn" onclick="botResponse('frio')">☁️ Está nublado/frío</button>`);
+        } else if(action === 'maridaje') {
+            addMsg("Maridaje", 'user');
+            addMsg("¿Qué tienes pensado comer?", 'bot', 
+                `<button class="opt-btn" onclick="addMsg('Pizza o Burger', 'user'); addMsg('La Cerveza Vyra (con o sin alcohol) corta perfecto la grasa y limpia el paladar.', 'bot')">🍕 Pizza/Burger</button>
+                 <button class="opt-btn" onclick="addMsg('Ensaladas', 'user'); addMsg('El Arándano Fresh resalta la frescura de los vegetales.', 'bot')">🥗 Ensaladas</button>
+                 <button class="opt-btn" onclick="addMsg('Cena romántica', 'user'); addMsg('La Cerveza Vyra Artesanal le da el toque elegante y especial a la noche.', 'bot')">🕯️ Cena Especial</button>`);
+        } else if(action === 'test') {
+            addMsg("Test de Personalidad", 'user');
+            addMsg("¡Dime cómo te sientes en una palabra!", 'bot', 
+                `<button class="opt-btn" onclick="addMsg('Aventurero', 'user'); addMsg('Tu match es la Cerveza Vyra Artesanal. Fuerte y con carácter.', 'bot')">🌋 Aventurero</button>
+                 <button class="opt-btn" onclick="addMsg('Zen', 'user'); addMsg('Tu match es la Horchata. Paz en cada sorbo.', 'bot')">🧘 Zen</button>
+                 <button class="opt-btn" onclick="addMsg('Activo', 'user'); addMsg('Tu match es Arándano Fresh para seguir con tu ritmo.', 'bot')">🏃 Activo</button>`);
+        } else if(action === 'curiosidades') {
+            addMsg("Curiosidades", 'user');
+            const funFacts = [
+                "¿Sabías que nuestra Horchata usa 21 hierbas recolectadas localmente?",
+                "El Babaco es una fruta nativa de Ecuador, ¡es un tesoro andino!",
+                "Nuestra cerveza 0.0% mantiene el sabor porque no se hierve para quitar el alcohol, usamos filtrado en frío.",
+                "El color del Arándano Fresh es 100% natural, no usamos colorantes artificiales."
+            ];
+            addMsg(funFacts[Math.floor(Math.random() * funFacts.length)], 'bot');
+        } else if(action === 'planeta') {
+            addMsg("Eco-Vyra", 'user');
+            addMsg("En VYRA usamos envases de vidrio retornables y etiquetas con tintas vegetales. ¡Cuidamos el Valle de los Chillos y el mundo!", 'bot');
+        } else if(action === 'envios') {
+            addMsg("Envíos", 'user'); 
+            addMsg("Entregamos en menos de 24h en Quito y Valles. Al resto del país de 48h a 72h. ¡Pide tu pack!", 'bot');
+        }
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('user-input');
+        const text = input.value.trim();
+        if(!text) return;
+        addMsg(text, 'user');
+        input.value = "";
+        botResponse(text.toLowerCase());
+    }
+
+    function botResponse(text) {
+        setTimeout(() => {
+            let res = "No estoy seguro de entenderte del todo, pero me encanta conversar. ¿Te gustaría saber sobre salud, maridaje o nuestros envíos?";
+            if(text.includes("sol")) res = "¡Día de Arándano Fresh helado! El sol pide frescura natural.";
+            if(text.includes("frio") || text.includes("nublado")) res = "Un día así pide una Horchata Vyra tibia o al clima. ¡Súper reconfortante!";
+            if(text.includes("hola")) res = "¡Hola de nuevo! ¿Listo para elegir tu Vyra de hoy?";
+            if(text.includes("gracias")) res = "¡A ti! Disfruta lo natural. ✨";
+            if(text.includes("precio")) res = "Nuestros precios van desde $0.65 hasta $3.50. ¡Calidad artesanal a precio justo!";
+            
+            addMsg(res, 'bot');
+        }, 600);
+    }
+
+    function addMsg(t, s, options = "") {
+        const b = document.getElementById('chat-box');
+        const d = document.createElement('div');
+        d.className = `msg ${s}`;
+        d.innerHTML = t + (options ? `<div class="chat-options">${options}</div>` : "");
+        b.appendChild(d);
+        b.scrollTop = b.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
